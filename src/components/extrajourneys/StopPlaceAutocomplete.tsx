@@ -41,16 +41,16 @@ export function StopPlaceAutocomplete({
 
       setLoading(true);
       try {
-        let url = `https://api.entur.io/geocoder/v1/autocomplete?text=${input}&size=5&layers=venue&multiModal=child`;
+        let url = `https://api.entur.io/geocoder/v3/autocomplete?q=${encodeURIComponent(input)}&limit=5&layers=stopPlace&multimodal=child`;
         if (mode) {
-          url = `${url}&categories=${vehicleModeMap[mode].join(',')}`;
+          url = `${url}&stopPlaceTypes=${vehicleModeMap[mode].join(',')}`;
         }
 
         const response = await fetch(url);
         const data = await response.json();
         setOptions(
           data.features.map((item: GeocodedStopPlace) => ({
-            label: item.properties.name,
+            label: item.properties.names.default,
             value: item,
           })),
         );
@@ -75,7 +75,7 @@ export function StopPlaceAutocomplete({
       options={options}
       getOptionLabel={(option) => option.label}
       loading={loading}
-      value={value ? { label: value.properties.name, value } : null}
+      value={value ? { label: value.properties.names.default, value } : null}
       onInputChange={(_, newInputValue) => setInputValue(newInputValue)}
       onChange={(_, newValue) => onChange(newValue?.value)}
       isOptionEqualToValue={(option, val) =>

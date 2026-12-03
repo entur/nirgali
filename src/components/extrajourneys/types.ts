@@ -65,7 +65,9 @@ export type ExtraJourney = {
 export type GeocodedStopPlace = {
   properties: {
     id: string;
-    name: string;
+    names: {
+      default: string;
+    };
   };
 };
 

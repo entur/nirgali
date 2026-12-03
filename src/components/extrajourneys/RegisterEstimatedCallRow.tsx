@@ -44,9 +44,12 @@ export const RegisterEstimatedCallRow = ({
   useEffect(() => {
     if (
       selectedStopPlace &&
-      call.stopPlaceName !== selectedStopPlace.properties.name
+      call.stopPlaceName !== selectedStopPlace.properties.names.default
     ) {
-      onChange({ ...call, stopPlaceName: selectedStopPlace.properties.name });
+      onChange({
+        ...call,
+        stopPlaceName: selectedStopPlace.properties.names.default,
+      });
     }
   }, [selectedStopPlace, call, onChange]);
 
